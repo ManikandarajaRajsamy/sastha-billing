@@ -1,0 +1,12 @@
+INFO:     127.0.0.1:54613 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57059 - "OPTIONS /auth/login HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57059 - "POST /auth/login HTTP/1.1" 401 Unauthorized
+INFO:     127.0.0.1:63789 - "POST /auth/login HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63789 - "OPTIONS /dashboard/summary HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63789 - "GET /dashboard/summary HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54665 - "OPTIONS /products HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54665 - "GET /products HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50428 - "GET /dashboard/summary HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58834 - "GET /products HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57382 - "GET /dashboard/summary HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61277 - "GET /products HTTP/1.1" 200 OK

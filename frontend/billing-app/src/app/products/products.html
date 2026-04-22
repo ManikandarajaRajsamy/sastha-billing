@@ -1,0 +1,53 @@
+<div class="products-container">
+  <div class="products-header">
+    <button class="back-btn" (click)="goBack()">← Back to Dashboard</button>
+    <h1>Product Management</h1>
+    <button class="add-btn">Add Product</button>
+  </div>
+
+  @if (isLoading()) {
+    <div class="loading">
+      <p>Loading products...</p>
+    </div>
+  } @else if (errorMessage()) {
+    <div class="error">
+      <p>{{ errorMessage() }}</p>
+    </div>
+  } @else {
+    <div class="products-content">
+      <div class="products-table">
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Name</th>
+              <th>Price</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (product of products(); track product.id) {
+              <tr>
+                <td>{{ product.id }}</td>
+                <td>{{ product.name }}</td>
+                <td>₹{{ product.price.toFixed(2) }}</td>
+                <td>
+                  <span class="status" [class.active]="product.is_active">
+                    {{ product.is_active ? 'Active' : 'Inactive' }}
+                  </span>
+                </td>
+                <td>
+                  <button class="edit-btn">Edit</button>
+                  <button class="toggle-btn" [class.activate]="!product.is_active">
+                    {{ product.is_active ? 'Deactivate' : 'Activate' }}
+                  </button>
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    </div>
+  }
+</div>

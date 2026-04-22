@@ -1,0 +1,187 @@
+.history-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2rem 1rem;
+}
+
+.history-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 2rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid #e5e7eb;
+  gap: 1rem;
+
+  .back-btn {
+    background: #f3f4f6;
+    border: 1px solid #d1d5db;
+    color: #374151;
+    padding: 0.5rem 1rem;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 500;
+    transition: all 0.2s;
+
+    &:hover {
+      background: #e5e7eb;
+    }
+  }
+
+  h1 {
+    color: #1e293b;
+    font-size: 2rem;
+    font-weight: 700;
+    margin: 0;
+  }
+
+  .filters {
+    display: flex;
+    gap: 0.5rem;
+    align-items: center;
+
+    input {
+      padding: 0.5rem;
+      border: 1px solid #d1d5db;
+      border-radius: 4px;
+    }
+
+    .filter-btn {
+      background: #3b82f6;
+      color: white;
+      border: none;
+      padding: 0.5rem 1rem;
+      border-radius: 4px;
+      cursor: pointer;
+
+      &:hover {
+        background: #2563eb;
+      }
+    }
+  }
+}
+
+.loading, .error {
+  text-align: center;
+  padding: 3rem;
+
+  p {
+    font-size: 1.125rem;
+    color: #6b7280;
+  }
+}
+
+.error p {
+  color: #dc2626;
+}
+
+.bills-list {
+  display: grid;
+  gap: 1rem;
+}
+
+.bill-card {
+  background: white;
+  border-radius: 12px;
+  padding: 1.5rem;
+  box-shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
+
+  .bill-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+
+    .bill-number {
+      font-weight: 600;
+      color: #1e293b;
+      font-size: 1.125rem;
+    }
+
+    .bill-date {
+      color: #6b7280;
+      font-size: 0.875rem;
+    }
+  }
+
+  .bill-details {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+
+    .bill-amount {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: #10b981;
+    }
+
+    .bill-staff {
+      color: #6b7280;
+      font-size: 0.875rem;
+    }
+  }
+
+  .bill-actions {
+    display: flex;
+    gap: 0.5rem;
+
+    .view-btn {
+      background: #f3f4f6;
+      border: 1px solid #d1d5db;
+      color: #374151;
+      padding: 0.5rem 1rem;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 500;
+
+      &:hover {
+        background: #e5e7eb;
+      }
+    }
+
+    .reprint-btn {
+      background: #10b981;
+      color: white;
+      border: none;
+      padding: 0.5rem 1rem;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 500;
+
+      &:hover {
+        background: #059669;
+      }
+    }
+  }
+}
+
+@media (max-width: 768px) {
+  .history-header {
+    flex-direction: column;
+    align-items: flex-start;
+
+    .filters {
+      width: 100%;
+      justify-content: space-between;
+    }
+  }
+
+  .bill-card {
+    .bill-header {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0.5rem;
+    }
+
+    .bill-details {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0.5rem;
+    }
+
+    .bill-actions {
+      flex-direction: column;
+    }
+  }
+}

@@ -1,0 +1,80 @@
+<div class="billing-container">
+  <div class="billing-header">
+    <button class="back-btn" (click)="goBack()">← Back to Dashboard</button>
+    <h1>New Bill</h1>
+  </div>
+
+  @if (isLoading()) {
+    <div class="loading">
+      <p>Loading products...</p>
+    </div>
+  } @else if (errorMessage()) {
+    <div class="error">
+      <p>{{ errorMessage() }}</p>
+    </div>
+  } @else {
+    <div class="billing-content">
+      <div class="products-section">
+        <h2>Products</h2>
+        <div class="products-grid">
+          @for (product of products(); track product.id) {
+            <button
+              class="product-btn"
+              (click)="addToBill(product)"
+              [disabled]="!product.is_active"
+            >
+              <div class="product-name">{{ product.name }}</div>
+              <div class="product-price">₹{{ product.price }}</div>
+            </button>
+          }
+        </div>
+      </div>
+
+      <div class="bill-section">
+        <h2>Current Bill</h2>
+        @if (billItems().length === 0) {
+          <div class="empty-bill">
+            <p>No items added yet</p>
+            <p>Tap on products to add them to the bill</p>
+          </div>
+        } @else {
+          <div class="bill-items">
+            @for (item of billItems(); track item.product.id) {
+              <div class="bill-item">
+                <div class="item-info">
+                  <span class="item-name">{{ item.product.name }}</span>
+                  <span class="item-price">₹{{ item.product.price }}</span>
+                </div>
+                <div class="item-controls">
+                  <button class="qty-btn" (click)="updateQuantity(item.product.id, item.quantity - 1)">-</button>
+                  <span class="quantity">{{ item.quantity }}</span>
+                  <button class="qty-btn" (click)="updateQuantity(item.product.id, item.quantity + 1)">+</button>
+                  <button class="remove-btn" (click)="removeFromBill(item.product.id)">×</button>
+                </div>
+                <div class="item-total">₹{{ item.total.toFixed(2) }}</div>
+              </div>
+            }
+          </div>
+
+          <div class="bill-total">
+            <div class="total-row">
+              <span class="total-label">Total Amount:</span>
+              <span class="total-amount">₹{{ getTotalAmount().toFixed(2) }}</span>
+            </div>
+          </div>
+
+          <div class="bill-actions">
+            <button class="clear-btn" (click)="clearBill()">Clear Bill</button>
+            <button
+              class="print-btn"
+              (click)="printBill()"
+              [disabled]="billItems().length === 0"
+            >
+              Print Bill
+            </button>
+          </div>
+        }
+      </div>
+    </div>
+  }
+</div>

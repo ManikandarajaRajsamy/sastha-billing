@@ -1,0 +1,42 @@
+<div class="history-container">
+  <div class="history-header">
+    <button class="back-btn" (click)="goBack()">← Back to Dashboard</button>
+    <h1>Bill History</h1>
+    <div class="filters">
+      <input type="date" placeholder="From date">
+      <input type="date" placeholder="To date">
+      <button class="filter-btn">Filter</button>
+    </div>
+  </div>
+
+  @if (isLoading()) {
+    <div class="loading">
+      <p>Loading bill history...</p>
+    </div>
+  } @else if (errorMessage()) {
+    <div class="error">
+      <p>{{ errorMessage() }}</p>
+    </div>
+  } @else {
+    <div class="history-content">
+      <div class="bills-list">
+        @for (bill of bills(); track bill.id) {
+          <div class="bill-card">
+            <div class="bill-header">
+              <span class="bill-number">{{ bill.bill_number }}</span>
+              <span class="bill-date">{{ formatDate(bill.created_at) }}</span>
+            </div>
+            <div class="bill-details">
+              <div class="bill-amount">₹{{ bill.total_amount.toFixed(2) }}</div>
+              <div class="bill-staff">Staff: {{ bill.staff_username }}</div>
+            </div>
+            <div class="bill-actions">
+              <button class="view-btn">View Details</button>
+              <button class="reprint-btn" (click)="reprintBill(bill)">Reprint</button>
+            </div>
+          </div>
+        }
+      </div>
+    </div>
+  }
+</div>

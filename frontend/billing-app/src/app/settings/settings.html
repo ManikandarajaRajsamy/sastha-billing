@@ -1,0 +1,47 @@
+<div class="settings-container">
+  <div class="settings-header">
+    <button class="back-btn" (click)="goBack()">← Back to Dashboard</button>
+    <h1>Settings</h1>
+  </div>
+
+  <div class="settings-content">
+    <div class="settings-section">
+      <h2>Printer Settings</h2>
+      <div class="setting-item">
+        <label>Printer Type</label>
+        <select>
+          <option>80mm Thermal Printer</option>
+          <option>58mm Thermal Printer</option>
+        </select>
+      </div>
+      <div class="setting-item">
+        <label>Printer Connection</label>
+        <button class="connect-btn">Connect Bluetooth Printer</button>
+      </div>
+      <div class="setting-item">
+        <label>Test Print</label>
+        <button class="test-btn">Print Test Receipt</button>
+      </div>
+    </div>
+
+    <div class="settings-section">
+      <h2>User Settings</h2>
+      <div class="setting-item">
+        <label>Change Password</label>
+        <button class="change-btn">Change Password</button>
+      </div>
+    </div>
+
+    <div class="settings-section">
+      <h2>System Settings</h2>
+      <div class="setting-item">
+        <label>Auto Logout (minutes)</label>
+        <input type="number" value="30" min="5" max="120">
+      </div>
+      <div class="setting-item">
+        <label>Enable Notifications</label>
+        <input type="checkbox" checked>
+      </div>
+    </div>
+  </div>
+</div>
